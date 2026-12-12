@@ -1,7 +1,7 @@
 ---
 title: "[CS432] Lattices-Based Cryptography - Inclass Day 6"
 date: 2026-12-4
-description: "The LLL algorithm - Termination"
+description: "The LLL algorithm"
 series: "Lattices-Based Cryptography Course - Inclass"
 seriesOrder: 6
 ---
@@ -10,7 +10,6 @@ seriesOrder: 6
 
 You can access to the seminar notes [here](https://cryptography101.ca/latticecrypto) so this is just my own notes
 - The LLL algorithm : Section 10.3
-- Termination : Section 10.4
 
 # 10.3 The LLL algorithm
 

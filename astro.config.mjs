@@ -3,6 +3,7 @@ import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import rehypeMathjax from 'rehype-mathjax/svg';
 import remarkMath from 'remark-math';
+import remarkLetteredLists from './src/plugins/remark-lettered-lists.mjs';
 
 export default defineConfig({
   site: 'https://lvknnt.github.io',
@@ -10,7 +11,7 @@ export default defineConfig({
   integrations: [sitemap()],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [remarkMath, remarkLetteredLists],
       rehypePlugins: [rehypeMathjax],
     }),
   },

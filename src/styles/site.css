@@ -159,6 +159,16 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .markdown-body p, .markdown-body ul, .markdown-body ol { margin: 0 0 1.15em; }
 .markdown-body ul, .markdown-body ol { padding-left: 1.5em; }
 .markdown-body li + li { margin-top: .3em; }
+@counter-style paren-alpha { system: extends lower-alpha; prefix: "("; suffix: ") "; }
+@counter-style paren-upper { system: extends upper-alpha; prefix: "("; suffix: ") "; }
+.markdown-body ol.list-paren-alpha { list-style-type: paren-alpha; }
+.markdown-body ol.list-paren-upper-alpha { list-style-type: paren-upper; }
+.markdown-body ol.list-upper-alpha { list-style-type: upper-alpha; }
+@counter-style paren-roman { system: extends lower-roman; prefix: "("; suffix: ") "; }
+@counter-style paren-upper-roman { system: extends upper-roman; prefix: "("; suffix: ") "; }
+.markdown-body ol.list-paren-roman { list-style-type: paren-roman; }
+.markdown-body ol.list-paren-upper-roman { list-style-type: paren-upper-roman; }
+.markdown-body ol.list-upper-roman { list-style-type: upper-roman; }
 .markdown-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .markdown-body a:hover { color: var(--accent-deep); }
 .markdown-body blockquote { margin: 1.5em 0; padding: .2em 0 .2em 1.2em; border-left: 3px solid var(--accent); color: var(--muted); }
