@@ -3,13 +3,46 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatPostDate, getPublicPosts, previewImage, readingTime } from '../../data/posts';
 
 const posts = await getPublicPosts();
+const OTHER = 'Standalone notes';
+const groupOf = (post: (typeof posts)[number]) => post.data.series ?? OTHER;
+const counts = new Map<string, number>();
+for (const post of posts) counts.set(groupOf(post), (counts.get(groupOf(post)) ?? 0) + 1);
+// Series first (largest first), standalone notes last.
+const groups = [...counts.entries()].sort(([a, x], [b, y]) => (a === OTHER ? 1 : b === OTHER ? -1 : y - x));
 ---
 <BaseLayout title="Writing" description="Technical notes and CTF writeups on cryptography, computer science, and research." active="posts">
-  <div class="page-heading"><span class="section-index">NOTES & WRITING</span><h1>Ideas in <em>progress.</em></h1><p>Notes on cryptography, CTF problem solving, research papers, and the craft of making ideas work.</p><span class="post-count">{posts.length} published notes</span></div>
+  <div class="page-heading"><span class="section-index">NOTES & WRITING</span><h1>Ideas in <em>progress.</em></h1><p>Notes on cryptography, CTF problem solving, research papers, and the craft of making ideas work.</p><span class="post-count" id="post-count" data-total={posts.length}>{posts.length} published notes</span></div>
+  <div class="post-filter" id="post-filter" role="group" aria-label="Filter notes by series">
+    <button type="button" aria-pressed="true" data-group="">All <span>({posts.length})</span></button>
+    {groups.map(([name, count]) => <button type="button" aria-pressed="false" data-group={name}>{name} <span>({count})</span></button>)}
+  </div>
   <div class="posts-list">
     {posts.map((post) => {
       const image = previewImage(post.body || '');
-      return <article class="post-row"><div class="post-row-date"><time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date, { day: undefined, month: 'short' })}</time><span>{readingTime(post.body || '')}</span></div><a class="post-row-main" href={`/posts/${post.id}/`}><div class="post-row-copy">{post.data.series && <span class="series-tag">{post.data.series}</span>}<h2>{post.data.title}</h2><p>{post.data.description}</p></div>{image && <img src={image.src} alt={image.alt} loading="lazy" />}<span class="post-row-arrow" aria-hidden="true">↗</span></a></article>;
+      return <article class="post-row" data-group={groupOf(post)}><div class="post-row-date"><time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date, { day: undefined, month: 'short' })}</time><span>{readingTime(post.body || '')}</span></div><a class="post-row-main" href={`/posts/${post.id}/`}><div class="post-row-copy">{post.data.series && <span class="series-tag">{post.data.series}</span>}<h2>{post.data.title}</h2><p>{post.data.description}</p></div>{image && <img src={image.src} alt={image.alt} loading="lazy" />}<span class="post-row-arrow" aria-hidden="true">↗</span></a></article>;
     })}
   </div>
+  <script>
+    const filter = document.querySelector<HTMLElement>('#post-filter');
+    const count = document.querySelector<HTMLElement>('#post-count');
+    const rows = [...document.querySelectorAll<HTMLElement>('.post-row')];
+    if (filter && count) {
+      filter.classList.add('is-ready');
+      const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+      const apply = (group: string) => {
+        let shown = 0;
+        for (const row of rows) {
+          const match = !group || row.dataset.group === group;
+          row.hidden = !match;
+          if (match) shown++;
+        }
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.group === group));
+        count.textContent = group ? `${shown} of ${count.dataset.total} notes` : `${count.dataset.total} published notes`;
+      };
+      filter.addEventListener('click', (event) => {
+        const button = (event.target as HTMLElement).closest('button');
+        if (button) apply(button.dataset.group ?? '');
+      });
+    }
+  </script>
 </BaseLayout>
