@@ -38,7 +38,7 @@ if lhs == y: # in flag
 
 Bruteforce thử factor `N` trước để chắc kịp thời gian giới hạn của server, thấy kịp nên chỉ cần chọn `y`, `logT` nhỏ nhất có thể là xong.
 
-Nếu các bạn cần thì có thể tham khảo [paper](https://github.com/LvKNnT/CTF-Writeup/blob/main/HCMUS-CTF%202026/Final/https://eprint.iacr.org/2018/623.pdf) (Wesolowski, "Efficient Verifiable Delay Functions").
+Nếu các bạn cần thì có thể tham khảo [paper](https://eprint.iacr.org/2018/623.pdf) (Wesolowski, "Efficient Verifiable Delay Functions").
 
 ## Script
 
@@ -123,7 +123,7 @@ python f1_solve.py <host> <port>
 
 ## Chall
 
-Server viết bằng C++ dùng thư viện [OpenFHE](https://github.com/LvKNnT/CTF-Writeup/blob/main/HCMUS-CTF%202026/Final/https://github.com/openfheorg/openfhe-development) (mã hoá đồng cấu kiểu BFV). Source: [server_new.cpp](https://github.com/LvKNnT/CTF-Writeup/blob/main/HCMUS-CTF%202026/Final/Funny%20Helicopter%20Morphology%20-%203/server_new.cpp) (bundle gốc: [public.zip](https://github.com/LvKNnT/CTF-Writeup/blob/main/HCMUS-CTF%202026/Final/Funny%20Helicopter%20Morphology%20-%203/public.zip)).
+Server viết bằng C++ dùng thư viện [OpenFHE](https://github.com/openfheorg/openfhe-development) (mã hoá đồng cấu kiểu BFV). Source: [server_new.cpp](https://github.com/LvKNnT/CTF-Writeup/blob/main/HCMUS-CTF%202026/Final/Funny%20Helicopter%20Morphology%20-%203/server_new.cpp) (bundle gốc: [public.zip](https://github.com/LvKNnT/CTF-Writeup/blob/main/HCMUS-CTF%202026/Final/Funny%20Helicopter%20Morphology%20-%203/public.zip)).
 
 Mỗi lần connect, server tạo state bí mật mới (`init_challenge()` chạy mỗi `accept()`) và nhận 2 lệnh:
 

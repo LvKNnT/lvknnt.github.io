@@ -186,7 +186,7 @@ When a web browser (Alice) connects to a secured web site (Bob) :
 
 `Note` : Forward secrecy is provided
 
-**Google** started using ECDH for forward secrecy in 2011; see [tinyurl.com/GoogleECDH](tinyurl.com/GoogleECDH)
+**Google** started using ECDH for forward secrecy in 2011; see [tinyurl.com/GoogleECDH](https://tinyurl.com/GoogleECDH)
 
 ### The TLS PKI
 `Root CA` public keys are pre-installed in browsers
