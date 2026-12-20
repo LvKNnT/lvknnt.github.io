@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPostDate, getPublicPosts, previewImage, readingTime } from '../../data/posts';
+import { formatPostDate, getPublicPosts, postCover, readingTime } from '../../data/posts';
 
 const posts = await getPublicPosts();
 const OTHER = 'Standalone notes';
@@ -18,8 +18,8 @@ const groups = [...counts.entries()].sort(([a, x], [b, y]) => (a === OTHER ? 1 :
   </div>
   <div class="posts-list">
     {posts.map((post) => {
-      const image = previewImage(post.body || '');
-      return <article class="post-row" data-group={groupOf(post)}><div class="post-row-date"><time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date, { day: undefined, month: 'short' })}</time><span>{readingTime(post.body || '')}</span></div><a class="post-row-main" href={`/posts/${post.id}/`}><div class="post-row-copy">{post.data.series && <span class="series-tag">{post.data.series}</span>}<h2>{post.data.title}</h2><p>{post.data.description}</p></div>{image && <img src={image.src} alt={image.alt} loading="lazy" />}<span class="post-row-arrow" aria-hidden="true">↗</span></a></article>;
+      const image = postCover(post);
+      return <article class="post-row" data-group={groupOf(post)}><div class="post-row-date"><time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date, { day: undefined, month: 'short' })}</time><span>{readingTime(post.body || '')}</span></div><a class="post-row-main" href={`/posts/${post.id}/`}><div class="post-row-copy">{post.data.series && <span class="series-tag">{post.data.series}</span>}<h2>{post.data.title}</h2><p>{post.data.description}</p></div>{image && <img src={image.src} alt={image.alt} loading="lazy" />}</a></article>;
     })}
   </div>
   <script>
