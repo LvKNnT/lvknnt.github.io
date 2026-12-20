@@ -200,7 +200,10 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .markdown-body th { background: var(--tint); }
 .markdown-body hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
 .markdown-body mjx-container { max-width: 100%; overflow-x: auto; }
-.markdown-body mjx-container[display='true'] { padding: .6em 0; }
+/* Full-width display equations (align, \tag) carry an inline min-width that beats max-width; override it so they scroll instead of widening the page. */
+.markdown-body mjx-container[display='true'] { padding: .6em 0; min-width: 0 !important; }
+/* Inline math that is wider than its column (flagged by script in posts/[slug].astro) scrolls inside its own box instead of widening the page. */
+.markdown-body mjx-container.mjx-wide { display: inline-block; vertical-align: middle; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .toc { margin: 0 0 28px; border: 1px solid var(--rule); background: var(--surface); font-size: .88rem; }
 .toc summary { padding: 13px 18px; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .toc ol { margin: 0; padding: 0 18px 16px 38px; }

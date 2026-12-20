@@ -38,6 +38,24 @@ const next = seriesIndex >= 0 ? seriesPosts[seriesIndex + 1] : undefined;
     <footer class="article-footer"><a href="/posts/">← Back to all writing</a><a href="mailto:khanglamtat@gmail.com">Discuss this note</a></footer>
   </article>
   <script>
+    // Inline equations cannot wrap, so one wider than its column would stretch the whole page.
+    // Flag those so CSS can let them scroll inside their own box.
+    const flagWideMath = () => {
+      const inline = [...document.querySelectorAll<HTMLElement>('.markdown-body mjx-container:not([display="true"])')];
+      for (const el of inline) el.classList.remove('mjx-wide');
+      for (const el of inline) {
+        const block = el.closest<HTMLElement>('p, li, td, th, h1, h2, h3, h4, h5, h6, div');
+        if (block && el.getBoundingClientRect().width > block.clientWidth) el.classList.add('mjx-wide');
+      }
+    };
+    flagWideMath();
+    let resizeTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(flagWideMath, 150);
+    });
+  </script>
+  <script>
     // Heading ids are assigned by Astro after rehype plugins run, so permalinks are added here.
     for (const heading of document.querySelectorAll<HTMLElement>('.markdown-body :is(h2, h3, h4, h5, h6)[id]')) {
       const link = document.createElement('a');
