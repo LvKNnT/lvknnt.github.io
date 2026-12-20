@@ -29,6 +29,14 @@ export const projects: Project[] = [
   },
   {
     year: '2026',
+    title: 'NSUCRYPTO 2026',
+    type: 'International Olympiad in Cryptography',
+    description: 'Won a Bronze prize in Round 1 (Section B) and earned a certificate in Round 2 with team ttpemc. Solved problems on RSA factoring with related primes, nonogram reconstruction, bounded-error linear systems with SMT, turning-grille ciphers and AES-based puzzles, and wrote up each solution with reproducible Python. In Round 2 we also tackled the special-prize BSW Conjecture problem, exhaustively verifying it for eleven field orders.',
+    tags: ['Python', 'Cryptography', 'Olympiad'],
+    href: '/posts/nsucrypto-2026/',
+  },
+  {
+    year: '2026',
     title: 'AI Challenge 2026',
     type: 'Team project',
     description: 'Build front-end components and back-end APIs for a web-based tools for multi-hour video retrieval challenge. Also help extracting ASR and OCR data from the video dataset and building a retrieval system for the challenge.',
