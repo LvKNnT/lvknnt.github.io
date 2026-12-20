@@ -40,9 +40,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-frame">
       <header class="site-header">
-        <a class="brand" href="/" aria-label="Lâm Vĩnh Khang, home">
-          <span class="brand-mark">LVK<span class="brand-dot">.</span></span>
-          <span class="brand-name">Lâm Vĩnh Khang</span>
+        <a class="brand" href="/" aria-label="LvKNnT, home">
+          <span class="brand-mark"><img src="/avatar-mark.png" alt="" width="48" height="48" /></span>
+          <span class="brand-name">LvKNnT</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="/" aria-current={active === 'home' ? 'page' : undefined}>About</a>
@@ -57,7 +57,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <footer class="site-footer">
         <span>© {new Date().getFullYear()} Lâm Vĩnh Khang</span>
         <span class="footer-note">Built for the curious.</span>
-        <a href="mailto:khanglamtat@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+        <a href="mailto:khanglamtat@gmail.com">Say hello</a>
       </footer>
     </div>
     <script>
