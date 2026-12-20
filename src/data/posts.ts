@@ -25,6 +25,18 @@ export function readingTime(body: string): string {
   return `${Math.max(1, Math.ceil(words / 200))} min read`;
 }
 
+// Cover for a post: the `cover` front matter field if set, otherwise the first image in the body.
+export function postCover(post: Post): { src: string; alt: string } | undefined {
+  if (post.data.cover) {
+    const publicAsset = post.data.cover.match(/(?:^|\/)public\/(.+)$/);
+    return {
+      src: publicAsset ? `/${publicAsset[1]}` : post.data.cover,
+      alt: post.data.coverAlt || post.data.title,
+    };
+  }
+  return previewImage(post.body || '');
+}
+
 export function previewImage(body: string): { src: string; alt: string } | undefined {
   const match = body.match(/!\[([^\]]*)\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+["'][^"']*["'])?\s*\)/);
   if (!match) return undefined;

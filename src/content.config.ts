@@ -9,6 +9,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     description: z.string().default(''),
     hidden: z.boolean().default(false),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     series: z.string().optional(),
     seriesOrder: z.coerce.number().optional(),
   }),
