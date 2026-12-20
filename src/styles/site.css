@@ -214,6 +214,8 @@ h1 em, h2 em { color: var(--accent); font-weight: 400; }
 .article-footer { display: flex; justify-content: space-between; gap: 20px; padding-top: 35px; font-size: .8rem; font-weight: 700; }
 .not-found { min-height: 70vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .not-found h1 { margin: 20px 0 15px; font-size: clamp(4rem, 9vw, 7rem); }
+.series-nav-top { margin-top: 30px; padding: 16px 0 0; border: 0; border-top: 1px dashed var(--rule); }
+.series-nav-top > div { margin-top: 10px; }
 .not-found p { max-width: 440px; color: var(--muted); font-size: 1.1rem; }
 .not-found .button-primary { margin-top: 20px; }
 

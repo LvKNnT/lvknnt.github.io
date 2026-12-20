@@ -1,0 +1,19 @@
+---
+interface Props {
+  series: string;
+  index: number;
+  total: number;
+  previous?: { id: string };
+  next?: { id: string };
+  position?: 'top' | 'bottom';
+}
+
+const { series, index, total, previous, next, position = 'bottom' } = Astro.props;
+---
+<nav class:list={['series-nav', { 'series-nav-top': position === 'top' }]} aria-label={position === 'top' ? 'Series navigation (top)' : 'Series navigation'}>
+  <span class="series-nav-label">{series} · {index + 1} / {total}</span>
+  <div>
+    {previous ? <a href={`/posts/${previous.id}/`}>← Previous</a> : <span></span>}
+    {next ? <a href={`/posts/${next.id}/`}>Next →</a> : <span></span>}
+  </div>
+</nav>
